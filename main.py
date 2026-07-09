@@ -1,22 +1,21 @@
 import smtplib
 from email.message import EmailMessage
 
-# Replace with your details
-GMAIL_ADDRESS = "I AM NOT SHARING THIS ! :) "
-APP_PASSWORD = "I AM NOT SHARING THIS ! :)"
-
-def send_hello_world(to_address: str):
+def send_email(to_address: str, message):
+    # Replace with your details #################
+    GMAIL_ADDRESS = "YOUR EMAIL "               #
+    APP_PASSWORD = "YOUR APP PASSWORD"          #
+    #############################################
     msg = EmailMessage()
     msg["From"] = GMAIL_ADDRESS
     msg["To"] = to_address
-    msg["Subject"] = "Hello World"
-    msg.set_content("Hello World from Python via Gmail SMTP.")
-
-    # Gmail SMTP with STARTTLS
+    msg["Subject"] = "From Python"
+    msg.set_content(message)
     with smtplib.SMTP("smtp.gmail.com", 587) as smtp:
         smtp.ehlo()
         smtp.starttls()
         smtp.login(GMAIL_ADDRESS, APP_PASSWORD)
         smtp.send_message(msg)
 
-send_hello_world("stephen.easley-walsh@studygroup.com")
+# Sends email function send_email("example@email.com", "hello world")
+
